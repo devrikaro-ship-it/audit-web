@@ -13,7 +13,8 @@ metadata:
 # Devrika audits
 
 `audit-devrika` is the container. Each audit product is a branch in its own folder; open the branch's `SKILL.md`
-before acting.
+before acting. Before any change: read [mistakes.md](mistakes.md) (lessons about conclusions and reports) and,
+for the engine, `docs/dev/mistakes.md`.
 
 | Branch | What it audits | Where |
 |---|---|---|

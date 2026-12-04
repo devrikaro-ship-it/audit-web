@@ -20,6 +20,8 @@ remove rubrics or fields on your own.
 1. From the UI: `/start` (landing page `/audit-seo`), or `POST /api/audit` with `{url}` (plus contact fields when
    the funnel sends them).
 2. The report is at `/r/<id>`, the PDF at `/r/<id>/pdf`, leads in `/dashboard`.
+3. Done when the report opens at `/r/<id>` with both parts (SEO, then UX/UI), each closing with its checklist, and
+   the PDF downloads; a part that could not be read says "de verificat", per `docs/AUDIT-SPEC.md` §5.
 
 ## What the engine does
 
