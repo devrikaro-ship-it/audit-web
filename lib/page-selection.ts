@@ -196,6 +196,9 @@ function hasPriceSignal(html: string): boolean {
 export function classifyFetchedPage(html: string, planned: PageType): PageType {
   if (planned === "category") return "category";
   if (hasProductMarkup(html)) return "product";
+  // A shop's own listing page can sit in the product sitemap (a WooCommerce shop, 2026-12-15: /magazin/ first in
+  // product-sitemap.xml was read as the product page, so the product checks ran on a grid).
+  if (/"@type"\s*:\s*"(CollectionPage|ItemList)"/i.test(html)) return "category";
   if (planned === "product" && hasPriceSignal(html) && hasAddToCart(html)) return "product";
   if (priceCount(html) >= 6) return "category";
   return "other";

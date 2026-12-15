@@ -83,6 +83,8 @@ describe("classifyFetchedPage", () => {
   it("recognises a product by og:type", () => expect(classifyFetchedPage(`<meta property="og:type" content="product">`, "other")).toBe("product"));
   it("does not count a blog post as a product", () => expect(classifyFetchedPage("<article><p>Cum alegi o banda de alergare</p></article>", "product")).toBe("other"));
   it("recognises an unplanned product grid as a category", () => expect(classifyFetchedPage(grid, "other")).toBe("category"));
+  it("keeps a listing page from the product sitemap out of the products", () =>
+    expect(classifyFetchedPage(`<script type="application/ld+json">{"@type":"CollectionPage"}</script><script>var p={"price":"10"}</script><a class="add_to_cart_button">Adauga in cos</a>`, "product")).toBe("category"));
 });
 
 describe("platform reading profiles", () => {
