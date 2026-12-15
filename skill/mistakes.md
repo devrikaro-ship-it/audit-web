@@ -83,8 +83,11 @@
 - **Symptom:** the UX field "Analiza pagina produs" listed "pret sau stoc neclar" and "fara produse similare" on a
   WooCommerce shop whose product pages show the price with "TVA inclus", a "Disponibil" stock line, and a related
   products section (5 of 6 products checked by hand).
-- **Cause:** not yet measured; the related section is `<section aria-labelledby="related-title">` with the heading
-  "Produse asociate", and the stock line is `<div class="stock-note"><strong>Disponibil</strong>`, neither in
-  WooCommerce's default markup.
-- **Recognise it:** a theme that renders its own product template while the engine reads WooCommerce class names.
-- **Fix:** the report row was written from the page read by hand; the engine's detection is queued for repair.
+- **Cause (measured):** the shop's own listing page (/magazin/) is the first address of its product sitemap; it carries
+  prices in JSON and add-to-cart buttons, so `classifyFetchedPage` counted it as a product and the product row ran on a
+  grid. The engine's patterns pass on real product pages. Separately, a hand check of 5 popular products was biased:
+  on 53 products sampled across the sitemap, 23 show no similar products.
+- **Recognise it:** a product-page finding that a hand check of real product pages contradicts; look at which page the
+  engine took as the product.
+- **Fix:** a product-sitemap page that declares CollectionPage or ItemList is a category (88ba6ec, with a test that
+  fails without the rule). Check a hand sample is spread across the catalogue before overriding the engine.
