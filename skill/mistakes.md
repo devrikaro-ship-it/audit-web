@@ -66,3 +66,25 @@
 - Recognise: a deploy conf in the repo whose path is not a `project` line of `~/.claude/hooks/deploy-checks.gate.conf`.
 - Fix: the repo copy and its gate pointer were removed (b92c4db); the release runs
   `deploy-checks.sh --conf ~/.claude/hooks/deploy-checks.seo-audit.conf --pre`.
+
+## 2026-12-15 — A shop report on what to do for sales was written outside the audit format
+
+- **Symptom:** asked for a report on a client shop and the actions that would raise its sales, the session wrote a free
+  document (summary, losses, fixes, actions, targets); the operator answered that this is not the agreed audit format.
+- **Cause:** the request did not say "audit", so the session did not open this container; the shop audit format
+  (`shop-audit-report/`, `conclusions-standard.md`) is the one shape for any report on what a shop loses and what to fix.
+- **Recognise it:** a report on a shop's sales, conversion or what to fix, whatever it is called, that does not open with
+  the score and "Cele mai importante concluzii".
+- **Fix:** build it with `shop-audit-report/build.py` from a data file in the client folder; leave out a platform the
+  operator excludes (for example Google Ads) rather than change the shape.
+
+## 2026-12-15 — The product page fields flagged similar products and price or stock that the page shows
+
+- **Symptom:** the UX field "Analiza pagina produs" listed "pret sau stoc neclar" and "fara produse similare" on a
+  WooCommerce shop whose product pages show the price with "TVA inclus", a "Disponibil" stock line, and a related
+  products section (5 of 6 products checked by hand).
+- **Cause:** not yet measured; the related section is `<section aria-labelledby="related-title">` with the heading
+  "Produse asociate", and the stock line is `<div class="stock-note"><strong>Disponibil</strong>`, neither in
+  WooCommerce's default markup.
+- **Recognise it:** a theme that renders its own product template while the engine reads WooCommerce class names.
+- **Fix:** the report row was written from the page read by hand; the engine's detection is queued for repair.
