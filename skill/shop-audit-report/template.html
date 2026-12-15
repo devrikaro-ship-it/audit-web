@@ -133,6 +133,6 @@ const mtab=()=>`<section class="b-sec"><h3><span>Metricile magazinului fata de p
 const CTX=D.CTX;
 const CTXK=D.CTXK;
 const NOTE_GA4=D.NOTE_GA4;
-const ctab=t=>`<section class="b-sec"><h3><span>${t.n}</span></h3><div class="b-scroll"><table><thead><tr><th>#</th>${t.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${t.r.map((x,i)=>`<tr><td class="n">${i+1}</td>${x.map((v,j)=>`<td${j?' class="mono"':' style="overflow-wrap:anywhere"'}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+const ctab=t=>`<section class="b-sec"><h3><span>${t.n}</span></h3><div class="b-scroll"><table><thead><tr><th>#</th>${t.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${t.r.map((x,i)=>`<tr><td class="n">${i+1}</td>${x.map((v,j)=>`<td${j?' class="mono"':' style="overflow-wrap:break-word"'}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
 document.getElementById('plats').insertAdjacentHTML('beforeend',`<div class="plat" id="ga4"><h2>Context Analytics <span class="pill" style="background:var(--na-soft);color:var(--na)">fara scor</span></h2><p class="muted">${D.ctxIntro}</p>${mtab()}${CTX.map(ctab).join('')}${concl({n:'Context Analytics',k:CTXK})}<p class="muted" style="font-size:.82rem">${NOTE_GA4}</p></div>`);
 </script>
